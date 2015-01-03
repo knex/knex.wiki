@@ -11,7 +11,7 @@ When this happens while you are streaming a query to a client, you need to manua
 
 ```js
 server.on('request', function (request, response) {
-  var stream = knex.select('*').from('items');
+  var stream = knex.select('*').from('items').stream();
   request.on('close', stream.end.bind(stream));
 });
 ```
