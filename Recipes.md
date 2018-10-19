@@ -21,3 +21,20 @@ knex({
 ```
 
 [See all of node-mssql's connection options](https://github.com/tediousjs/node-mssql#configuration-1)
+
+
+## Maintaining changelog for seeds (version >= 0.16.0-next1)
+
+In case you would like to use Knex.js changelog functionality to ensure you environments are only seeded once, but don't want to mix seed files with migration files, you can specify multiple directories as a source for your migrations:
+
+```
+await knex.migrate.latest({
+    directory: [
+      'src/services/orders/database/migrations',
+      'src/services/orders/database/seeds'
+    ],
+    sortDirsSeparately: true,
+    tableName: ['orders_migrations'],
+    schemaName: 'orders',  
+})
+```
