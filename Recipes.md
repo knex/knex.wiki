@@ -34,7 +34,7 @@ await knex.migrate.latest({
       'src/services/orders/database/seeds'
     ],
     sortDirsSeparately: true,
-    tableName: ['orders_migrations'],
+    tableName: 'orders_migrations',
     schemaName: 'orders',  
 })
 ```
