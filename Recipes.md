@@ -25,7 +25,7 @@ knex({
 
 ## Maintaining changelog for seeds (version >= 0.16.0-next1)
 
-In case you would like to use Knex.js changelog functionality to ensure you environments are only seeded once, but don't want to mix seed files with migration files, you can specify multiple directories as a source for your migrations:
+In case you would like to use Knex.js changelog functionality to ensure your environments are only seeded once, but don't want to mix seed files with migration files, you can specify multiple directories as a source for your migrations:
 
 ```
 await knex.migrate.latest({
