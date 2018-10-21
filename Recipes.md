@@ -22,6 +22,18 @@ knex({
 
 [See all of node-mssql's connection options](https://github.com/tediousjs/node-mssql#configuration-1)
 
+## Adding a full-text index for PostgreSQL
+
+```
+exports.up = (knex) => {
+  return knex.schema.createTable('foo', (table) => {
+    table.increments('id');
+    table.specificType('fulltext', 'tsvector');
+
+    table.index('fulltext', null, 'gin');
+  );
+);
+```
 
 ## Maintaining changelog for seeds (version >= 0.16.0-next1)
 
