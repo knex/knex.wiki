@@ -35,6 +35,46 @@ exports.up = (knex) => {
 );
 ```
 
+## DB access using SQLite and SQLCipher
+
+After you build the SQLCipher source and the npm SQLite3 package, and encrypt your DB (look elsewhere for these things), then anytime you open your database, you need to provide your encryption key using the SQL statement:
+
+```
+PRAGMA KEY = 'secret'
+```
+
+This PRAGMA is more completely documented in the SQLCipher site. When working with Knex this is best done when opening the DB, via the following:
+
+```
+const myDBConfig = { client: "sqlite3",
+               connection: {
+                    filename: "myEncryptedSQLiteDbFile.db"},
+               pool: {
+                   afterCreate: function(conn, done) {
+                   conn.run("PRAGMA KEY = 'secret'");
+                   done();
+                }  
+              } 
+};
+const knex = require('knex')(myDBConfig);
+```
+
+Of course embedding the key value in your code is a poor security practice. Instead, retrieve the 'secret' from elsewhere.
+
+The key Knex thing to note here is the "afterCreate" function. This is documented in the knexjs.org site, but is not in the Table of Contents at this time, so do a browser find when on the site to get to it. It allows auto-updating DB settings when creating any new pool connections (of which there will only ever be one per file for Knex-SQLite).
+
+If you don't use the "afterCreate" configuration, then you will need to run a knex.raw statement with each and every SQL you execute, something like as follows:
+
+```
+    return knex.raw("PRAGMA KEY = 'secret'")
+        .then(() => {
+            return knex('some_table').select()
+                .on('query-error', function(ex, obj) {
+                    console.log("KNEX select from some_table ERR ex:", ex, "obj:", obj);
+                })
+        });
+```
+
 ## Maintaining changelog for seeds (version >= 0.16.0-next1)
 
 In case you would like to use Knex.js changelog functionality to ensure your environments are only seeded once, but don't want to mix seed files with migration files, you can specify multiple directories as a source for your migrations:
