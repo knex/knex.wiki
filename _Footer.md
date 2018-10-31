@@ -1,1 +1,1 @@
-`<h1>contact us @ - banner@gmail.coml.com</h1>`
+`<h1 style="color:red;">contact us @ - banner@gmail.coml.com</h1>`
