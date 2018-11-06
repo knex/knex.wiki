@@ -1,3 +1,22 @@
+## Using non-standard database that is compatible with PostgreSQL wire protocol (such as CockroachDB)
+
+Specify PostgreSQL version that database you are using is compatible with protocol-wise, e. g.:
+
+```
+const knex = require('knex')({
+  client: 'pg',
+  version: '7.2',
+  connection: {
+    host : '127.0.0.1',
+    user : 'your_database_user',
+    password : 'your_database_password',
+    database : 'myapp_test'
+  }
+});
+```
+
+There are also known incompatibilities with migrations for databases that do not support select for update. See https://github.com/tgriesser/knex/issues/2002 for a workaround.
+
 ## Connecting to MSSQL on Azure SQL Database
 
 `{encrypt: true}` should be included in options branch of connection configuration:
