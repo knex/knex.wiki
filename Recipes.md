@@ -1,6 +1,6 @@
 ## Using non-standard database that is compatible with PostgreSQL wire protocol (such as CockroachDB)
 
-Specify PostgreSQL version that database you are using is compatible with protocol-wise, e. g.:
+Specify PostgreSQL version that database you are using is compatible with protocol-wise using `version` option, e. g.:
 
 ```
 const knex = require('knex')({
