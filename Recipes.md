@@ -111,3 +111,17 @@ await knex.migrate.latest({
     schemaName: 'orders',  
 })
 ```
+
+## Using explicit transaction management together with async code
+
+```
+await knex.transaction(trx => {
+    async function stuff() => {
+       trx.rollback(new Error('Foo'));
+    };
+    stuff()
+      .then(() => {
+        // do something
+      });
+});
+```
