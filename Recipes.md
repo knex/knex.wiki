@@ -124,3 +124,20 @@ await knex.transaction(trx => {
       });
 });
 ```
+
+Or alternatively:
+
+```
+try {
+    await knex.transaction(trx => {
+        async function stuff() {
+            trx.rollback(new Error('alway explicit rollback this time'));
+        }
+        stuff();
+      }); 
+    // transaction was committed
+    } catch (err) {
+    // transaction was rolled back 
+    }
+```
+(note that promise for `knex.transaction` resolves after transaction is rolled back or committed)
