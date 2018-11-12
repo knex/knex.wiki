@@ -50,7 +50,6 @@ exports.up = (knex) => {
   return knex.schema.createTable('foo', (table) => {
     table.increments('id');
     table.specificType('fulltext', 'tsvector');
-
     table.index('fulltext', null, 'gin');
   );
 );
