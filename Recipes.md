@@ -131,7 +131,7 @@ Or alternatively:
 try {
     await knex.transaction(trx => {
         async function stuff() {
-            trx.rollback(new Error('alway explicit rollback this time'));
+            trx.rollback(new Error('always explicit rollback this time'));
         }
         stuff();
       }); 
