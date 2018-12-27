@@ -141,3 +141,26 @@ try {
     }
 ```
 (note that promise for `knex.transaction` resolves after transaction is rolled back or committed)
+
+## Using parentheses with AND operator
+
+In order to generate query along the lines of
+```
+SELECT "firstName", "lastName", "status" FROM "userInfo" 
+WHERE 
+"status" = 'active'
+AND
+("firstName" ILIKE 
+'%Ali%' OR "lastName" ILIKE '%Ali%');
+```
+
+you need to use following approach:
+```
+qb
+.where('status', status.uuid)
+.andWhere((qB) => 
+    qB
+    .where('firstName', 'ilike', `%${q}%`)
+    .orWhere('lastName', 'ilike', `%${q}%`)
+)
+``` 
