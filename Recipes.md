@@ -115,7 +115,7 @@ await knex.migrate.latest({
 
 ```
 await knex.transaction(trx => {
-    async function stuff() => {
+    async function stuff() {
        trx.rollback(new Error('Foo'));
     };
     stuff()
