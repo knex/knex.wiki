@@ -176,9 +176,13 @@ const bindVars = {
     input_var2: 7,
     output_var: {
         dir: oracle.BIND_OUT,
+    },
+    output_message: {
+        dir: oracle.BIND_OUT
     }
 };
-const sp = 'BEGIN MULTIPLY_STORED_PROCEDURE(:input_var1, :input_var2, :output_var); END;';
+const sp = 'BEGIN MULTIPLY_STORED_PROCEDURE(:input_var1, :input_var2, :output_var, :output_message); END;';
 const results = await knex.raw(sp, bindVars);
 console.log(results[0]); // 42
+console.log(results[1]); // 6 * 7 is the answer to life
 ```
