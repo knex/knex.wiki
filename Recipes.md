@@ -172,8 +172,8 @@ How to call and retrieve output from an oracle stored procedure
 ```
 const oracle = require('oracledb');
 const bindVars = {
-    input_var1: '6',
-    input_var2: '7',
+    input_var1: 6,
+    input_var2: 7,
     output_var: {
         dir: oracle.BIND_OUT,
     }
