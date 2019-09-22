@@ -165,7 +165,7 @@ qb
 )
 ``` 
 
-## Calling an oracle stored procedure with a bindout variable
+## Calling an oracle stored procedure with bindout variables
 
 How to call and retrieve output from an oracle stored procedure
 
