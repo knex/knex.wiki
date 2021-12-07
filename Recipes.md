@@ -2,15 +2,15 @@
 
 Specify PostgreSQL version that database you are using is compatible with protocol-wise using `version` option, e. g.:
 
-```
+```js
 const knex = require('knex')({
   client: 'pg',
   version: '7.2',
   connection: {
-    host : '127.0.0.1',
-    user : 'your_database_user',
-    password : 'your_database_password',
-    database : 'myapp_test'
+    host: '127.0.0.1',
+    user: 'your_database_user',
+    password: 'your_database_password',
+    database: 'myapp_test'
   }
 });
 ```
@@ -24,7 +24,7 @@ There are also known incompatibilities with migrations for databases that do not
 `{encrypt: true}` should be included in options branch of connection configuration:
 
 
-```
+```js
 knex({
   client : 'mssql',
   connection: {
@@ -45,7 +45,7 @@ knex({
 
 ## Adding a full-text index for PostgreSQL
 
-```
+```js
 exports.up = (knex) => {
   return knex.schema.createTable('foo', (table) => {
     table.increments('id');
@@ -59,22 +59,24 @@ exports.up = (knex) => {
 
 After you build the SQLCipher source and the npm SQLite3 package, and encrypt your DB (look elsewhere for these things), then anytime you open your database, you need to provide your encryption key using the SQL statement:
 
-```
+```sql
 PRAGMA KEY = 'secret'
 ```
 
 This PRAGMA is more completely documented in the SQLCipher site. When working with Knex this is best done when opening the DB, via the following:
 
-```
-const myDBConfig = { client: "sqlite3",
-               connection: {
-                    filename: "myEncryptedSQLiteDbFile.db"},
-               pool: {
-                   afterCreate: function(conn, done) {
-                   conn.run("PRAGMA KEY = 'secret'");
-                   done();
-                }  
-              } 
+```js
+const myDBConfig = {
+  client: "sqlite3",
+  connection: {
+    filename: "myEncryptedSQLiteDbFile.db"
+  },
+  pool: {
+    afterCreate: function(conn, done) {
+      conn.run("PRAGMA KEY = 'secret'");
+      done();
+    }  
+  } 
 };
 const knex = require('knex')(myDBConfig);
 ```
@@ -85,21 +87,20 @@ The key Knex thing to note here is the "afterCreate" function. This is documente
 
 If you don't use the "afterCreate" configuration, then you will need to run a knex.raw statement with each and every SQL you execute, something like as follows:
 
-```
-    return knex.raw("PRAGMA KEY = 'secret'")
-        .then(() => {
-            return knex('some_table').select()
-                .on('query-error', function(ex, obj) {
-                    console.log("KNEX select from some_table ERR ex:", ex, "obj:", obj);
-                })
-        });
+```js
+return knex.raw("PRAGMA KEY = 'secret'")
+  .then(() => knex('some_table').select()
+    .on('query-error', function(ex, obj) {
+      console.log("KNEX select from some_table ERR ex:", ex, "obj:", obj);
+    })
+  });
 ```
 
 ## Maintaining changelog for seeds (version >= 0.16.0-next1)
 
 In case you would like to use Knex.js changelog functionality to ensure your environments are only seeded once, but don't want to mix seed files with migration files, you can specify multiple directories as a source for your migrations:
 
-```
+```js
 await knex.migrate.latest({
     directory: [
       'src/services/orders/database/migrations',
@@ -113,74 +114,74 @@ await knex.migrate.latest({
 
 ## Using explicit transaction management together with async code
 
-```
+```js
 await knex.transaction(trx => {
-    async function stuff() {
-       trx.rollback(new Error('Foo'));
-    };
-    stuff()
-      .then(() => {
-        // do something
-      });
+  async function stuff() {
+    trx.rollback(new Error('Foo'));
+  };
+  stuff()
+    .then(() => {
+      // do something
+    });
 });
 ```
 
 Or alternatively:
 
-```
+```js
 try {
-    await knex.transaction(trx => {
-        async function stuff() {
-            trx.rollback(new Error('always explicit rollback this time'));
-        }
-        stuff();
-      }); 
-    // transaction was committed
-    } catch (err) {
-    // transaction was rolled back 
+  await knex.transaction(trx => {
+    async function stuff() {
+      trx.rollback(new Error('always explicit rollback this time'));
     }
+    stuff();
+  }); 
+  // transaction was committed
+  } catch (err) {
+    // transaction was rolled back 
+  }
 ```
 (note that promise for `knex.transaction` resolves after transaction is rolled back or committed)
 
 ## Using parentheses with AND operator
 
 In order to generate query along the lines of
-```
-SELECT "firstName", "lastName", "status" FROM "userInfo" 
-WHERE 
-"status" = 'active'
-AND
-("firstName" ILIKE 
-'%Ali%' OR "lastName" ILIKE '%Ali%');
+
+```sql
+SELECT "firstName", "lastName", "status"
+FROM "userInfo" 
+WHERE "status" = 'active'
+AND ("firstName" ILIKE '%Ali%' OR "lastName" ILIKE '%Ali%');
 ```
 
 you need to use following approach:
-```
-qb
-.where('status', status.uuid)
-.andWhere((qB) => 
-    qB
+
+```js
+queryBuilder
+  .where('status', status.uuid)
+  .andWhere((qB) => qB
     .where('firstName', 'ilike', `%${q}%`)
     .orWhere('lastName', 'ilike', `%${q}%`)
-)
+  )
 ``` 
 
 ## Calling an oracle stored procedure with bindout variables
 
 How to call and retrieve output from an oracle stored procedure
 
-```
+```js
 const oracle = require('oracledb');
 const bindVars = {
-    input_var1: 6,
-    input_var2: 7,
-    output_var: {
-        dir: oracle.BIND_OUT,
-    },
-    output_message: {
-        dir: oracle.BIND_OUT
-    }
+  input_var1: 6,
+  input_var2: 7,
+  output_var: {
+    dir: oracle.BIND_OUT
+  },
+  output_message: {
+    dir: oracle.BIND_OUT
+  }
 };
+
 const sp = 'BEGIN MULTIPLY_STORED_PROCEDURE(:input_var1, :input_var2, :output_var, :output_message); END;';
 const results = await knex.raw(sp, bindVars);
 console.log(results[0]); // 42
