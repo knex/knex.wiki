@@ -15,5 +15,5 @@ Typescript, and very happy to drop PRs
 George Petrov @gpetrov
 CEO and founder of Wappler.io, which uses Knex heavily
 
-Rijk van Zanten
+Rijk van Zanten @rijkvanzanten
 CTO & Co-Founder of Directus
