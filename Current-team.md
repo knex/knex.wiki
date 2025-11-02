@@ -14,3 +14,6 @@ CEO and founder of Wappler.io, which uses Knex heavily
 
 Rijk van Zanten @rijkvanzanten
 CTO & Co-Founder of Directus
+
+Kris Reeves @myndzi
+Typescript, and very happy to drop PRs
