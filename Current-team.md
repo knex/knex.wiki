@@ -9,9 +9,6 @@ New collaborator. He completed the mass triaging of the 1080 issues in Knex; he 
 Reece Daniels @rubengmurray
 Typescript.
 
-Kris Reeves @myndzi
-Typescript, and very happy to drop PRs
-
 George Petrov @gpetrov
 CEO and founder of Wappler.io, which uses Knex heavily
 
