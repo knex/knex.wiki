@@ -48,6 +48,10 @@ User: `mercmobily`
 
 ## Pull requests
 
+* Pull request where __YOU__ is blocking
+
+https://github.com/knex/knex/pulls?q=is%3Aopen+assignee%3A__YOU__
+
 * [Open PRs with **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+in%3Abody+NOT+%22DRI%3A%40%22+) (completely unowned): 
 
 * [Any open PR with a DRI](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40%22)
