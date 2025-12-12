@@ -9,10 +9,10 @@
 ## Pull requests
 
 - **To be picked up**: Brand new PRs are not assigned and have no DRI (no DRI:@somebody in the body)
-- **Being worked on**: Issues that are being worked on have a DRI string and are assigned (the person currently "blocking" it)
-- **Ready for merge**: Issues that the DRI decided after review that are ready to be merged (label:ready_for_merge, no assignee)
+- **Being worked on**: PRs are being worked on have a DRI string and are assigned (the person currently "blocking" it)
+- **Ready for merge**: PRs the DRI decided after review that are ready to be merged (label:ready_for_merge, no assignee)
 
-Each pull request should always have exactly one assignee, who is the person currently "blocking" it (e.g. doing some work).
+Each pull request should normally have exactly one assignee: the person currently “blocking” it (the next person who needs to take action).
 
 This is the life cycle of a PR:
 
