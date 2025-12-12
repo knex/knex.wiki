@@ -30,12 +30,7 @@ If OP goes MIA, and collaborators do NOT have push permissions on the OP branch,
 
 ## Links
 
-# GitHub Saved Searches – knex/knex
-
-Repository: `knex/knex`  
-User: `mercmobily`
-
-## Links for specific users
+### Links for specific users
 
 * [Open issues assigned to you](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A@me)
 
@@ -49,13 +44,12 @@ User: `mercmobily`
 
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__%22+-assignee%3A@me`
 
-
-## Issues
+### Issues
 * [Open issues untriaged (NO labels attached)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Alabel)
 * [Open issues not being worked on (no assignee)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)
 * [Open issues that *are* being worked on (assigned)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A*) 
 
-## Pull requests
+### Pull requests
 
 * [Open PRs with **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+in%3Abody+NOT+%22DRI%3A%40%22+) (completely unowned): 
 * [Any open PR with a DRI](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40%22)
