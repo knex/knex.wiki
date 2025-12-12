@@ -46,7 +46,7 @@ User: `mercmobily`
 
 `https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A__YOU__`
 
-## 🔁 Pull requests
+## Pull requests
 
 * [Open PRs with **no assignee** and **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee+-%22DRI%3A%40%22) (completely unowned): 
 
