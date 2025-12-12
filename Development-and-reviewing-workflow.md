@@ -46,6 +46,7 @@ User: `mercmobily`
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__`
 
 * PRs where `__YOU__` are DRI AND waiting:
+
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__%22+-assignee%3A@me`
 
 
