@@ -19,7 +19,7 @@ This is the life cycle of a PR:
 - Pick up a new PR (collaborators only): When collaborators pick up a PR, they add `DRI:@yourself` to the PR body to set themselves as the Direct Responsible Person; they are the steward of that PR. They also set themselves as the only assignee for that PR.
 - Review the PR thoroughly, ask questions, propose changes. After review, set the OP as the assignee, and wait for them to address the requests
 - Once the OP comes back with comments and changes, the DRI will once again become the assignee who will review the changes (TODO: We need a bot that will set the assignee as the DRI automatically on a commit from the OP)
-- NOTE: if OP goes MIA, DRI will have either handle the coding and ask another collaborator for review, or ask another collaborator to do the coding and act as a reviewer. In this case, the PR will need to be marked "op_mia" to clarify that OP is no longer available. The bouncing of "assignee" will continue as normal.
+- NOTE: if OP goes MIA, DRI will either close the issue, or handle the coding and ask another collaborator for review, or ask another collaborator to do the coding and act as a reviewer. In this case, the PR will need to be marked "op_mia" to clarify that OP is no longer available. If the PR is left open, the bouncing of "assignee" will continue as normal.
 - Post-review loop: DRI is happy with the results: DRI adds label "ready_for_merge", deleted assignee
 - Maintainers with merging rights will merge the PR; if they discover something wrong, they can take the label off and set the assignee to DRI again
 
