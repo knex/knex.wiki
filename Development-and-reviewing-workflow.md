@@ -49,7 +49,7 @@ https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+-no%3Aassignee
 
 ## 🔁 Pull requests
 
-* [Open PRs with **no assignee** and **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee+-%22DRI%3A%40%22_ (completely unowned): 
+* [Open PRs with **no assignee** and **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee+-%22DRI%3A%40%22) (completely unowned): 
 
 * [Any open PR with a DRI](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40%22)
 
