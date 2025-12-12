@@ -38,12 +38,9 @@ User: `mercmobily`
 
 ## Issues
 
-* Open issues not being worked on (no assignee): https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee
+* [Open issues not being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) (no assignee)
 
-
-* Open issues that *are* being worked on (someone assigned)
-
-https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+-no%3Aassignee
+* [Open issues that *are* being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+-no%3Aassignee) (someone assigned)
 
 * Open issues assigned to `__YOU__` https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A__YOU__
 
