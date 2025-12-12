@@ -41,31 +41,22 @@ User: `mercmobily`
 
 `https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A__YOU__`
 
-* Pull request where `__YOU__` is blocking
+* Pull request where `__YOU__` are blocking
 
 `https://github.com/knex/knex/pulls?q=is%3Aopen+assignee%3A__YOU__`
 
-* PRs where `__YOU__` is DRI: 
+* PRs where `__YOU__` are DRI: 
 
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__`
 
-<!--
-* PRs where `__YOU__` is DRI **and it’s their turn**: 
-
-`https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40mercmobily%22+assignee%3A__YOU__`
-
-* PRs where `__YOU__` is DRI but waiting:
-
+* PRs where `__YOU__` are DRI AND waiting:
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40mercmobily%22+-assignee%3A__YOU__`
 
--->
 
 ## Issues
-
-* [Open issues not being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) (no assignee)
-* [Open issues that *are* being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A*) (assigned) 
-* [Open issues untriaged (NO labels attached)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Alabel
-) (assigned) 
+* [Open issues untriaged (NO labels attached)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Alabel)
+* [Open issues not being worked on (no assignee)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee)
+* [Open issues that *are* being worked on (assigned)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A*) 
 
 ## Pull requests
 
