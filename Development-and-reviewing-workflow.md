@@ -64,7 +64,8 @@ User: `mercmobily`
 
 * [Open issues not being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee) (no assignee)
 * [Open issues that *are* being worked on](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A*) (assigned) 
-
+* [Open issues untriaged (NO labels attached)](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Alabel
+) (assigned) 
 
 ## Pull requests
 
