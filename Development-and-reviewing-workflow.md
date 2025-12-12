@@ -12,7 +12,7 @@
 - **Being worked on**: PRs are being worked on have a DRI string and are assigned (the person currently "blocking" it)
 - **Ready for merge**: PRs the DRI decided after review that are ready to be merged (label:ready_for_merge, no assignee)
 
-Each pull request should normally have exactly one assignee: the person currently “blocking” it (the next person who needs to take action).
+Each PR should have exactly one assignee while it’s in progress; brand-new and ready-for-merge PRs are unassigned.
 
 This is the life cycle of a PR:
 
