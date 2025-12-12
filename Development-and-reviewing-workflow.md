@@ -48,7 +48,7 @@ User: `mercmobily`
 
 ## Pull requests
 
-* Pull request where __YOU__ is blocking
+* Pull request where `__YOU__` is blocking
 
 `https://github.com/knex/knex/pulls?q=is%3Aopen+assignee%3A__YOU__`
 
