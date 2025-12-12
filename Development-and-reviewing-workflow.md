@@ -28,4 +28,41 @@ If OP goes MIA, and collaborators do NOT have push permissions on the OP branch,
 * close that PR and create a new one referencing the closed one; 
 * close that PR and give it up
 
+## Links
 
+# GitHub Saved Searches – knex/knex
+
+Repository: `knex/knex`  
+User: `mercmobily`
+
+
+## Issues
+
+* Open issues not being worked on (no assignee): https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+no%3Aassignee
+
+
+* Open issues that *are* being worked on (someone assigned)
+
+https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+-no%3Aassignee
+
+* Open issues assigned to `__YOU__` https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A__YOU__
+
+## 🔁 Pull requests
+
+* [Open PRs with **no assignee** and **no DRI**](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+no%3Aassignee+-%22DRI%3A%40%22_ (completely unowned): 
+
+* [Any open PR with a DRI](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40%22)
+
+* PRs where `__YOU__` is DRI
+
+https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__
+
+* PRs where `__YOU__` is DRI **and it’s their turn**
+
+https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40mercmobily%22+assignee%3A__YOU__
+
+* PRs where `__YOU__` is DRI but waiting
+
+https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40mercmobily%22+-assignee%3A__YOU__
+
+* [PRs with a DRI but no assignee](https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40%22+no%3Aassignee) (error!)
