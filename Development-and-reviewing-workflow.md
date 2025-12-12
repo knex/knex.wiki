@@ -37,20 +37,16 @@ User: `mercmobily`
 
 ## Links for specific users
 
-* Open issues assigned to `__YOU__`:
+* [Open issues assigned to you](https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A@me)
 
-`https://github.com/knex/knex/issues?q=is%3Aissue+is%3Aopen+assignee%3A__YOU__`
-
-* Pull request where `__YOU__` are blocking
-
-`https://github.com/knex/knex/pulls?q=is%3Aopen+assignee%3A__YOU__`
+* [Pull request where you are blocking](https://github.com/knex/knex/pulls?q=is%3Aopen+assignee%3A@me)
 
 * PRs where `__YOU__` are DRI: 
 
 `https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__`
 
 * PRs where `__YOU__` are DRI AND waiting:
-`https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40mercmobily%22+-assignee%3A__YOU__`
+`https://github.com/knex/knex/pulls?q=is%3Apr+is%3Aopen+%22DRI%3A%40__YOU__%22+-assignee%3A@me`
 
 
 ## Issues
