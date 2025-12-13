@@ -1,5 +1,7 @@
 # Workflow
 
+Check you the [DRI/assignee dashboard](https://mobily-enterprises.github.io/github-repo-dash/) one of the maintainers wrote to keep an eye on things.
+
 ## Issues
 - **Needs triage**: brand-new issues stay unlabelled and unassigned so triagers can pick them up cleanly.
 - **Being triaged**: assign yourself when you start investigating or asking clarifying questions; hold off on labels until you know what it is.
@@ -29,6 +31,8 @@ If OP goes MIA, and collaborators do NOT have push permissions on the OP branch,
 * close that PR and give it up
 
 ## Links
+
+You can use the links below, or the [DRI/assignee dashboard](https://mobily-enterprises.github.io/github-repo-dash/).
 
 ### Links for specific users
 
