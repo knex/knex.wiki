@@ -1,5 +1,7 @@
 # Next iteration of knex migrations
 
+Meta-issue: https://github.com/knex/knex/issues/6293
+
 ## Consider not even having transactions be a thing
 
 Currently, knex creates transactions at the migration-runner level. That's dubiously useful for a few reasons:
