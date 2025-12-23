@@ -1,1 +1,0 @@
-Here is a place to leave notes and partial ideas to ourselves for things to improve in the more-distant future, without cluttering up the issues list while we try to empty it
