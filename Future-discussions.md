@@ -13,3 +13,22 @@ Currently, knex creates transactions at the migration-runner level. That's dubio
 The runner gets simpler because it doesn't care about transactions at all, the dialect code is easier to reason about, and the users are safer because they don't produce migrations that run but can fail in unexpected ways.
 
 Alternate approach: only support "automatically" wrapping migrations in a transaction on postgres-based databases where it's known to be correct?
+
+# Code architecture cleanup
+
+## Consider using generators
+
+There's a lot of awkwardness around handling cases where we implement behavior that needs to execute multiple queries. There are various conditionals, array-or-not-array checks, differing methods and code paths, etc. It's likely that we can simplify a lot of that by just using generators, e.g.
+
+```js
+*somethingComplicated() {
+  const columns = yield knex.columnInfo();
+  const rows = yield doSomethingWith(columns);
+  return rows.map(...);
+}
+```
+
+Note that this is not an _async_ generator; the expectation here is that it yields a query builder (not a promise for the result of an executed query), and receives the result of the previously-executed query as its next argument.
+
+Such generator functions also can be executed without needing to know about asynchronicity, so if the core query-running behavior operated in this way, it might help to support performing synchronous database operations on better-sqlite3.
+
